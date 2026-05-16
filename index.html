@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday 🎉</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      height:100vh;
+      overflow:hidden;
+      background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+      background-size:400% 400%;
+      animation:bgMove 10s ease infinite;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      text-align:center;
+      color:white;
+    }
+
+    @keyframes bgMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .card{
+      width:100%;
+      max-width:420px;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(10px);
+      border-radius:25px;
+      padding:35px 25px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.2);
+      animation:fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    h1{
+      font-size:2.4rem;
+      margin-bottom:15px;
+      animation:bounce 2s infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-8px);}
+    }
+
+    p{
+      font-size:1rem;
+      line-height:1.7;
+      margin-bottom:20px;
+    }
+
+    .cake{
+      font-size:4rem;
+      margin:15px 0;
+      animation:rotate 3s infinite linear;
+    }
+
+    @keyframes rotate{
+      from{transform:rotate(0deg);}
+      to{transform:rotate(360deg);}
+    }
+
+    button{
+      background:white;
+      color:#ff4f81;
+      border:none;
+      padding:14px 28px;
+      border-radius:50px;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover{
+      transform:scale(1.05);
+      background:#ffe6ef;
+    }
+
+    .footer{
+      margin-top:20px;
+      font-size:0.9rem;
+      opacity:0.9;
+    }
+
+    canvas{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+    }
+
+    @media(max-width:480px){
+      h1{
+        font-size:2rem;
+      }
+
+      p{
+        font-size:0.95rem;
+      }
+
+      .cake{
+        font-size:3.2rem;
+      }
+
+      .card{
+        padding:28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <div class="card">
+    <h1>🎉 Happy Birthday! 🎂</h1>
+
+    <div class="cake">🎂</div>
+
+    <p>
+      Wishing you a day filled with happiness, laughter, love,
+      and unforgettable moments.  
+      May all your dreams come true and your smile always shine brightly!
+    </p>
+
+    <button onclick="showMessage()">Click for Surprise ✨</button>
+
+    <div class="footer">
+      Made with ❤️ for your special day
+    </div>
+  </div>
+
+  <!-- Confetti Script -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    // Automatic Confetti
+    function launchConfetti() {
+      confetti({
+        particleCount: 180,
+        spread: 120,
+        origin: { y: 0.6 }
+      });
+    }
+
+    // Run on load
+    window.onload = () => {
+      launchConfetti();
+
+      // Repeating confetti
+      setInterval(() => {
+        confetti({
+          particleCount: 80,
+          spread: 100,
+          origin: {
+            x: Math.random(),
+            y: Math.random() - 0.2
+          }
+        });
+      }, 2500);
+    };
+
+    // Surprise Button
+    function showMessage() {
+      launchConfetti();
+
+      alert("🎁 Surprise! May your birthday be as amazing as you are! 🎉");
+    }
+  </script>
+
+</body>
+</html>
